@@ -2,9 +2,16 @@
 
 namespace App\Filament\Resources\Users\Schemas;
 
+use App\Models\City;
+use App\Models\State;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
+use Filament\Schemas\Components\Section;
+use Filament\Forms\Components\Select;
+use Filament\Schemas\Components\Utilities\Get;
+use Illuminate\Support\Collection;
+
 
 class UserForm
 {
@@ -12,16 +19,60 @@ class UserForm
     {
         return $schema
             ->components([
-                TextInput::make('name')
+
+                Section::make('Personal Info')
+                ->columnSpanFull()
+                 ->schema([
+                    TextInput::make('name')
                     ->required(),
-                TextInput::make('email')
+                    TextInput::make('email')
                     ->label('Email address')
                     ->email()
                     ->required(),
-                DateTimePicker::make('email_verified_at'),
-                TextInput::make('password')
+                    TextInput::make('password')
                     ->password()
+                    ->hiddenOn('edit')
                     ->required(),
+                 ]),
+    Section::make('Adress Info')
+    ->columnSpanFull()
+    ->columns(3)
+    ->schema([
+        Select::make('country_id')->relationship(name:'country',titleAttribute:'name')
+        ->searchable()
+        ->preload()
+        ->live()
+        ->required(),
+
+         Select::make('state_id')
+         ->options(fn (Get $get): Collection => State::query()
+         ->where('country_id', $get('country_id'))
+         ->pluck('name','id'))
+        ->searchable()
+        ->preload()
+        ->required(),
+
+         Select::make('city_id')
+         ->options(fn (Get $get): Collection => City::query()
+         ->where('state_id', $get('state_id'))
+         ->pluck('name','id'))
+        ->searchable()
+        ->preload()
+        ->live()
+        ->required(),
+
+         TextInput::make('address')
+        ->required(),
+        TextInput::make('postal_code')
+        ->required()
+    ])
+
+    
+    
+                
+                
             ]);
+            
     }
+    
 }
