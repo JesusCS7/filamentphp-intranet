@@ -24,7 +24,7 @@ class CityResource extends Resource
     protected static ?string $model = City::class;
 
     protected static UnitEnum|string|null $navigationGroup = 'System Management';
-     protected static ?int $navigationSort = 3;
+     protected static ?int $navigationSort = 8;
 
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-building-office-2';

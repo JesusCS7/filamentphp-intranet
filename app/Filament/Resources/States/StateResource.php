@@ -24,7 +24,7 @@ class StateResource extends Resource
     protected static ?string $model = State::class;
 
     protected static UnitEnum|string|null $navigationGroup = 'System Management';
-     protected static ?int $navigationSort = 5;
+     protected static ?int $navigationSort = 7;
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-building-library';
 

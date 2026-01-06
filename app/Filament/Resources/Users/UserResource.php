@@ -24,7 +24,7 @@ class UserResource extends Resource
     protected static ?string $navigationLabel = 'Employees';
 
     protected static UnitEnum|string|null $navigationGroup = 'Employee Management';
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 1;
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-users';
 

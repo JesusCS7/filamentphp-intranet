@@ -14,4 +14,5 @@ class Timesheet extends Model
     public function calendar(){
         return $this->belongsTo(Calendar::class);
     }
+    protected $guarded = [];
 }
