@@ -24,9 +24,9 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
         DB::table('users')->insert([
-            'name' => 'Administrator',
-            'email' => 'admin@admin.com',
-            'password' => Hash::make('password')
+            'name' => 'Angel',
+            'email' => 'vuelodigital2013@gmail.com',
+            'password' => Hash::make('123')
         ]);
     }
 }

@@ -20,6 +20,7 @@ class PersonalWidgetStats extends StatsOverviewWidget
           Stat::make('Pending Holidays', $this->getPendingHoliday(Auth::user())),
             Stat::make('Approved Holidays', $this->getApprovedHoliday(Auth::user())),
             Stat::make('Total Work', $this->getTotalWork(Auth::user())),
+            Stat::make('Total Paused', $this->getTotalPause(Auth::user())),
         
         ];
     }
@@ -36,6 +37,23 @@ class PersonalWidgetStats extends StatsOverviewWidget
     protected function getTotalWork(user $user){
         $timesheets = Timesheet::where('user_id', $user->id)
         ->where('type','work')->get();
+
+        $sumHours = 0;
+        foreach ($timesheets as $timesheet){
+            $starTime = Carbon::parse($timesheet -> day_in);
+            $finishTime = Carbon::parse($timesheet -> day_out);
+
+            $totalDuration = $starTime->diffInSeconds($finishTime);
+            $sumHours = $sumHours + $totalDuration;
+            $interval = \Carbon\CarbonInterval::seconds($sumHours)->cascade();
+        }
+      
+    return $interval;
+    }
+
+    protected function getTotalPause(user $user){
+        $timesheets = Timesheet::where('user_id', $user->id)
+        ->where('type','pause')->get();
 
         $sumHours = 0;
         foreach ($timesheets as $timesheet){
