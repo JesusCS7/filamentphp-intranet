@@ -2,6 +2,8 @@
 
 namespace App\Filament\Personal\Resources\Holidays\Schemas;
 
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Schema;
 
@@ -9,21 +11,18 @@ class HolidayForm
 {
     public static function configure(Schema $schema): Schema
     {
-        return $schema
+         return $schema
             ->components([
-               Select::make('calendar_id')
+          
+                Select::make('calendar_id')
                     ->relationship(name: 'calendar',titleAttribute: 'name')
                     ->required(),
-                 Select::make('user_id')
-                    ->relationship(name: 'user',titleAttribute: 'name')
+                DatePicker::make('day')
+                    ->date()
                     ->required(),
-                    Select::make('type')
-                    ->options([
-                        'work' => 'Working',
-                        'pause' => 'In Pause',
-                       
-                    ])    
             ]);
+                    
+            
             
     }
 }

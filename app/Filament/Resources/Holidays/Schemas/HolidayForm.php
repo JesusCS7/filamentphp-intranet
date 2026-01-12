@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Holidays\Schemas;
 
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Schema;
@@ -26,7 +27,8 @@ class HolidayForm
                         'pending' => 'Pending',
                      
                     ]),
-                    DateTimePicker::make('Day')
+                    DatePicker::make('day')
+                    ->date()
                     ->required(),
             ]);
     }

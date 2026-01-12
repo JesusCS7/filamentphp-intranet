@@ -13,6 +13,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+
 use UnitEnum;
 
 class HolidayResource extends Resource
@@ -23,10 +24,13 @@ class HolidayResource extends Resource
     protected static UnitEnum|string|null $navigationGroup = 'Employee Management';
     protected static ?int $navigationSort = 2;
     public static function form(Schema $schema): Schema
+
+   
+    
     {
         return HolidayForm::configure($schema);
     }
-
+   
     public static function table(Table $table): Table
     {
         return HolidaysTable::configure($table);

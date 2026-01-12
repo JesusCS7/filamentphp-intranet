@@ -15,12 +15,14 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use App\Models\Holiday;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Auth;
 
 class HolidayResource extends Resource
 {
     protected static ?string $model = Holiday::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::CalendarDays;
 
     protected static ?string $recordTitleAttribute = 'Holiday';
 
@@ -28,6 +30,11 @@ class HolidayResource extends Resource
     {
         return HolidayForm::configure($schema);
     }
+
+      public static function getEloquentQuery(): Builder 
+{
+     return parent::getEloquentQuery()->where('user_id', Auth::user()->id); 
+}
 
     public static function infolist(Schema $schema): Schema
     {

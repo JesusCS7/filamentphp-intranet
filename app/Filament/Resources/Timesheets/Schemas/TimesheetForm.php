@@ -2,10 +2,12 @@
 
 namespace App\Filament\Resources\Timesheets\Schemas;
 
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Facades\Date;
 
 class TimesheetForm
 {
@@ -27,9 +29,9 @@ class TimesheetForm
                     ])    
                 ->required()
                     ->default('work'),
-                DateTimePicker::make('day_in')
+                DatePicker::make('day_in')
                     ->required(),
-                DateTimePicker::make('day_out')
+                DatePicker::make('day_out')
                     ->required(),
             ]);
     }
