@@ -36,7 +36,7 @@ class PersonalWidgetStats extends StatsOverviewWidget
     }
     protected function getTotalWork(user $user){
         $timesheets = Timesheet::where('user_id', $user->id)
-        ->where('type','work')->get();
+        ->where('type','work')->whereDate('created_at', Carbon::today())->get();
 
         $sumHours = 0;
         foreach ($timesheets as $timesheet){
@@ -53,7 +53,7 @@ class PersonalWidgetStats extends StatsOverviewWidget
 
     protected function getTotalPause(user $user){
         $timesheets = Timesheet::where('user_id', $user->id)
-        ->where('type','pause')->get();
+        ->where('type','pause')->whereDate('created_at', Carbon::today())->get();
 
         $sumHours = 0;
         foreach ($timesheets as $timesheet){
